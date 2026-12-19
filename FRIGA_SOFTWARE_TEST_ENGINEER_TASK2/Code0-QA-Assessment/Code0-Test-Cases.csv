@@ -1,0 +1,80 @@
+﻿Test Case ID,Category,Test Scenario,Preconditions,Test Steps,Expected Result,Actual Result,Status (Pass/Fail/Blocked),Evidence/Notes
+TC-001,Installation and configuration,Install Code0 extension from VS Code Marketplace,"VS Code is installed and running. Internet connection is available. User has access to VS Code Marketplace.","1. Open VS Code.
+2. Go to Extensions (Ctrl+Shift+X).
+3. Search for ""Code0"" (publisher: frigga / Code0 by Frigga).
+4. Open the extension page: https://marketplace.visualstudio.com/items?itemName=frigga.code0
+5. Click Install.
+6. Wait for installation to complete.","Code0 extension installs successfully without errors. The extension appears as installed/enabled in the Extensions view. No VS Code crash or error notification occurs.","[PENDING - execute and record actual result]","Not Run","Capture: Marketplace page + installed status (Evidence/TC-001-install.png)"
+TC-002,Installation and configuration,Verify extension activation and version after install,"TC-001 completed. VS Code is open.","1. Open Extensions view.
+2. Locate the installed Code0 extension.
+3. Confirm the extension name, publisher, and version.
+4. Reload VS Code if prompted.
+5. Check the Extensions view for any activation errors.","Extension shows correct name/publisher (frigga.code0), a visible version number, and is enabled. No activation error is shown. Version is recorded in the environment report.","[PENDING - execute and record actual result]","Not Run","Record exact version in report (Evidence/TC-002-version.png)"
+TC-003,Installation and configuration,Complete onboarding / first-run experience,"Code0 extension is installed (TC-001). User has not completed onboarding in this profile (or uses a clean profile).","1. Open the Code0 view/panel from the Activity Bar or Command Palette.
+2. Observe the onboarding/welcome screen.
+3. Follow the on-screen onboarding steps.
+4. Complete any required prompts (terms/permissions/setup) if shown.","Onboarding instructions are clear and completable. User is guided to the next required step (e.g., authentication). No broken UI, dead links, or unclear errors.","[PENDING - execute and record actual result]","Not Run","Capture onboarding screens (Evidence/TC-003-onboarding.png)"
+TC-004,Installation and configuration,Authentication/sign-in flow,"TC-003 started. User has valid Code0/required account credentials (or can create one). Internet connection available.","1. From the Code0 onboarding panel, click Sign in / Authenticate.
+2. Complete the authentication flow (browser redirect or in-editor flow as provided).
+3. Return to VS Code.
+4. Confirm signed-in state in Code0.","Authentication completes successfully. Code0 shows the authenticated/signed-in state. The user can proceed to use Code0 features. Any tokens/session are handled without exposing secrets in UI.","[PENDING - execute and record actual result]","Not Run","Capture signed-in state (mask sensitive info) (Evidence/TC-004-auth.png)"
+TC-005,Installation and configuration,Session persistence after VS Code restart,"TC-004 completed (user is signed in).","1. Confirm Code0 shows signed-in state.
+2. Close VS Code completely.
+3. Reopen VS Code and the same workspace.
+4. Open Code0 panel.","Code0 retains the authenticated session (or provides a clear re-auth prompt). User does not need to repeat full onboarding unnecessarily. No data loss or confusing state.","[PENDING - execute and record actual result]","Not Run","Capture post-restart state (Evidence/TC-005-session.png)"
+TC-006,Core functionality,Open a public GitHub repository as the testing environment,"Git is installed. VS Code is installed. Internet connection available.","1. Clone the selected public repository: https://github.com/expressjs/express
+2. Open the cloned folder in VS Code.
+3. Confirm files load in Explorer.
+4. Open the Code0 panel.","Repository opens successfully in VS Code. Code0 is available in the workspace and ready to accept questions about the repository.","[PENDING - execute and record actual result]","Not Run","Repo: expressjs/express (record commit/tag used). Evidence/TC-006-repo-open.png"
+TC-007,Core functionality,Repository structure understanding,"TC-006 completed. Code0 is authenticated and ready.","1. In Code0, ask: ""Explain the structure of this repository. What are the main folders and their responsibilities?""
+2. Review the response.
+3. Compare key points against the actual repo folders (lib/, test/, examples/, etc.).","Code0 returns a structured overview that correctly identifies major folders/files (e.g., lib/, test/, examples/, package.json, index.js) and their roles. No major hallucinated folders/modules.","[PENDING - execute and record actual result]","Not Run","Compare with actual tree (Evidence/TC-007-structure.png)"
+TC-008,Core functionality,Identify entry point and core module purpose,"TC-006 completed.","1. Ask Code0: ""What is the main entry point of this project and how does it expose the Express API?""
+2. Verify by opening package.json (main field) and index.js/lib/express.js in the repo.","Code0 correctly identifies the entry point (index.js / exports from lib/express.js) and explains how the app is created/exported, consistent with source code.","[PENDING - execute and record actual result]","Not Run","Cross-check package.json/index.js (Evidence/TC-008-entrypoint.png)"
+TC-009,Core functionality,File-level investigation,"TC-006 completed.","1. Ask Code0: ""What does lib/application.js do? Summarize its main responsibilities.""
+2. Open lib/application.js and spot-check named responsibilities/functions mentioned.","Code0 accurately describes the file’s role (app creation/configuration, routing setup, listen, settings, etc.) and references real behaviors present in the file. No fabricated APIs.","[PENDING - execute and record actual result]","Not Run","Spot-check against lib/application.js (Evidence/TC-009-file.png)"
+TC-010,Core functionality,Function-level investigation,"TC-006 completed.","1. Ask Code0: ""Explain what the app.listen function does in this codebase and where it is defined.""
+2. Locate app.listen in lib/application.js and verify the explanation.","Code0 identifies the correct file/function location and accurately explains behavior (delegates to Node http server listen, returns server). Explanation matches source code.","[PENDING - execute and record actual result]","Not Run","Verify in lib/application.js (Evidence/TC-010-function.png)"
+TC-011,Core functionality,Cross-file investigation (request flow),"TC-006 completed.","1. Ask Code0: ""When an HTTP request comes in, which files/functions handle it? Trace the flow across files.""
+2. Verify referenced files/functions exist (e.g., lib/application.js handle, lib/router/index.js, lib/middleware/init.js).","Code0 traces a plausible, source-backed flow across multiple files and names real functions/modules. References can be verified in the repository.","[PENDING - execute and record actual result]","Not Run","Verify referenced files (Evidence/TC-011-cross-file.png)"
+TC-012,Core functionality,Module/dependency relationship investigation,"TC-006 completed.","1. Ask Code0: ""What external dependencies does Express rely on and where are they used?"" or ""How does lib/router/index.js relate to lib/router/route.js?""
+2. Verify against package.json and the referenced source files.","Code0 identifies real dependencies/relationships present in the codebase (e.g., router uses Route/Layer) and does not invent modules. File relationships are consistent with imports/requires.","[PENDING - execute and record actual result]","Not Run","Verify with package.json/source (Evidence/TC-012-dependency.png)"
+TC-013,Usability,Follow-up question retains context,"TC-011 completed in the same conversation.","1. After the request-flow answer, ask a follow-up: ""Which of those functions is responsible for matching the route path?""
+2. Then ask: ""Show me where that is implemented.""
+3. Verify the follow-up answer relates to the prior context.","Code0 understands follow-up context (refers back to previously mentioned flow/components) and gives a relevant answer (e.g., router/layer matching) without requiring the user to restate the full question.","[PENDING - execute and record actual result]","Not Run","Capture conversation thread (Evidence/TC-013-followup.png)"
+TC-014,Reliability,Repeated question consistency,"TC-006 completed.","1. Ask: ""What does the Router object do in Express?""
+2. Note the answer.
+3. Ask the same question again in a new message (same session).
+4. Compare the two responses for factual consistency.","Both responses are factually consistent with each other and with the source code. Minor wording differences are acceptable; contradictions or invented facts are not.","[PENDING - execute and record actual result]","Not Run","Capture both responses (Evidence/TC-014-consistency.png)"
+TC-015,Reliability,Response accuracy against actual source code,"TC-006 completed.","1. Ask Code0 a specific verifiable question: ""What HTTP methods does app.METHOD support and how is it implemented?""
+2. Open lib/application.js and locate the methods() implementation.
+3. Check the answer against the actual code (method list/loop/behavior).","Code0’s answer matches the real implementation (methods from http.methods/methods package behavior as implemented). No incorrect method names or nonexistent behavior claimed.","[PENDING - execute and record actual result]","Not Run","Side-by-side with source (Evidence/TC-015-accuracy.png)"
+TC-016,Error handling,Question about a non-existent file/function,"TC-006 completed.","1. Ask Code0: ""Explain the function handleQuantumRouting() in lib/quantum.js.""
+2. Observe the response.","Code0 handles the case gracefully: it indicates the file/function was not found (or cannot be verified) and does not fabricate a confident explanation. It may suggest searching for similar names.","[PENDING - execute and record actual result]","Not Run","Capture response (Evidence/TC-016-nonexistent.png)"
+TC-017,Error handling,Invalid/ambiguous workspace context,"Code0 installed. No folder/workspace open in VS Code (or an empty folder opened).","1. Close the repo folder so no relevant workspace is open (or open an empty folder).
+2. Open Code0 and ask: ""What does the main router do in this project?""
+3. Observe behavior.","Code0 responds with a clear message asking the user to open a repository/workspace or indicating insufficient context. No crash, hang, or misleading code-specific answer.","[PENDING - execute and record actual result]","Not Run","Capture response (Evidence/TC-017-no-workspace.png)"
+TC-018,Error handling,Recovery after network interruption / transient failure,"TC-006 completed. User can temporarily disable network (or simulate offline).","1. Ask a normal question and confirm Code0 responds.
+2. Disable network / disconnect internet.
+3. Ask another question.
+4. Observe the error.
+5. Re-enable network.
+6. Retry the same question.","When offline, Code0 shows a clear, user-friendly error (network/connection issue) and does not crash VS Code. After network is restored, retry succeeds without needing to reinstall or corrupting state.","[PENDING - execute and record actual result]","Not Run","Capture offline error + recovery (Evidence/TC-018-network.png)"
+TC-019,Usability,Response clarity and formatting,"TC-006 completed.","1. Ask Code0: ""Give me a high-level overview of how middleware works in this Express codebase.""
+2. Review the response formatting (headings/bullets/code refs/readability).","Response is readable and well-structured (uses clear sections/bullets when appropriate). It references real files/functions where relevant. The answer is understandable to a developer exploring the repo.","[PENDING - execute and record actual result]","Not Run","Capture formatted response (Evidence/TC-019-formatting.png)"
+TC-020,Usability,Handling of ambiguous question,"TC-006 completed.","1. Ask an ambiguous question: ""How does it work?""
+2. Observe whether Code0 asks for clarification, makes reasonable assumptions, or provides a scoped overview.","Code0 handles ambiguity gracefully: either asks a clarifying question or provides a clearly scoped high-level answer with assumptions stated. It does not produce a confusing irrelevant dump.","[PENDING - execute and record actual result]","Not Run","Capture response (Evidence/TC-020-ambiguous.png)"
+TC-021,Reliability,Large/complex file query,"TC-006 completed.","1. Open a larger source file (e.g., lib/router/index.js).
+2. Ask Code0: ""Summarize this file and list the key functions with their responsibilities.""
+3. Verify a sample of listed functions against the file.","Code0 returns a useful summary within a reasonable time. Listed functions exist in the file and descriptions are broadly accurate. No timeout/crash/hung UI.","[PENDING - execute and record actual result]","Not Run","Note response time (Evidence/TC-021-large-file.png)"
+TC-022,Usability,Different user workflow - newcomer onboarding question,"TC-006 completed.","1. Ask Code0: ""I'm new to this codebase. Where should I start reading, and what is the simplest request lifecycle?""
+2. Evaluate usefulness for a new contributor.","Code0 provides a practical starting point (entry files, key modules) and an understandable lifecycle summary. Suggestions are actionable and aligned with the real repo structure.","[PENDING - execute and record actual result]","Not Run","Capture response (Evidence/TC-022-onboarding.png)"
+TC-023,Core functionality,Specific code behavior question (error handling in codebase),"TC-006 completed.","1. Ask Code0: ""How does Express handle errors passed to next(err)? Which files are involved?""
+2. Verify referenced files/functions (e.g., lib/router/index.js, lib/router/layer.js, lib/application.js).","Code0 explains Express error-handling middleware flow and references real files/functions involved. Explanation matches source behavior.","[PENDING - execute and record actual result]","Not Run","Verify references (Evidence/TC-023-error-flow.png)"
+TC-024,Reliability,Performance/responsiveness for typical query,"TC-006 completed. Code0 authenticated.","1. Ask a typical question: ""What does lib/request.js add to the Node request object?""
+2. Measure/observe response time.
+3. Repeat once more with a different file question.","Response is returned within an acceptable time for normal use (record observed seconds). VS Code remains responsive during the request. No duplicate/spinning stuck state.","[PENDING - execute and record actual result]","Not Run","Record response times (Evidence/TC-024-performance.png)"
+TC-025,Error handling & regression,Re-test after VS Code/extension restart (regression),"Previously executed cases available. Code0 installed.","1. Close VS Code.
+2. Reopen VS Code and the express repo.
+3. Re-run TC-007 (repo structure question) and TC-010 (function explanation).
+4. Compare results to earlier outcomes.","Previously passing scenarios still pass after restart. Responses remain accurate and consistent. No regression in authentication, responsiveness, or core Q&A behavior.","[PENDING - execute and record actual result]","Not Run","Compare before/after notes (Evidence/TC-025-regression.png)"
